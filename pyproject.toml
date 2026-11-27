@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quinualert-mildiu-api"
+version = "1.0.0"
+description = "Recepcion segura de resultados de deteccion de mildiu para QuinuAlert"
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=44,<47",
+  "defusedxml>=0.7,<1",
+  "fastapi>=0.115,<1",
+  "geoalchemy2>=0.17,<1",
+  "httpx>=0.28,<1",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic-settings>=2.7,<3",
+  "python-multipart>=0.0.20,<1",
+  "redis>=5.2,<8",
+  "sqlalchemy>=2.0,<3",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+quinualert-mildiu-client = "raspberry_client.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "raspberry_client*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+markers = [
+  "integration: requiere PostgreSQL/PostGIS y Redis de prueba",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+  "B008", # FastAPI documenta Depends/Header/Form como valores por defecto.
+  "E501", # ruff format conserva algunas expresiones declarativas largas.
+  "UP042", # Enum explicito mantiene compatibilidad clara con SQLAlchemy.
+]
+

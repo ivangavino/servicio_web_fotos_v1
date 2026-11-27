@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.env
+var/
+.tmp/
+.pytest-tmp/
+.ruff_cache/
+*.egg-info/
+pytest-cache-files-*/
+*.sqlite3
+
